@@ -57,3 +57,5 @@
 | [@PVithesh](https://github.com/PVithesh) | Charizard |
 | [@SsooumyaGodghate](https://github.com/SsooumyaGodghate) | Giratina|
 | [@partyybhaa](https://github.com/partyybhaa) | Snorlax |
+| [@s4meer-dev](https://github.com/s4meer-dev) | Gengar |
+
