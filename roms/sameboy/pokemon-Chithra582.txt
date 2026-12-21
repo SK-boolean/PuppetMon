@@ -1,0 +1,16 @@
+Pokémon – Crowd Control Stream Effects
+
+1. Health Boost 
+ Viewer Trigger: `!heal`
+ In-Game Result: Restores 20 HP to the player's active Pokémon.
+ Conditions & Cooldowns: Works only during battles when the Pokémon is not fainted. Cooldown: 60 seconds.
+
+2. Wild Pokémon Surprise 
+ Viewer Trigger: `!wild`
+ In-Game Result: Triggers a random wild Pokémon encounter.
+ Conditions & Cooldowns: Works only outside battles and in areas where wild encounters are possible. Cooldown: 120 seconds.
+
+3. Battle Confusion 
+ Viewer Trigger: `!confuse`
+ In-Game Result: Makes the opponent's active Pokémon confused for a short duration.
+ Conditions & Cooldowns: Works only during battles. Cooldown: 90 seconds.

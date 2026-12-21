@@ -1,0 +1,21 @@
+Super Mario Land - Stream Effect Proposals
+
+Idea 1. Make Mario Tiny
+- Viewer Trigger: !tiny
+- In-Game Result: Mario becomes small (like when he gets hit)
+- Conditions & Cooldowns: Can be used anytime except on the title screen. Cooldown: 30 seconds
+
+Idea 2. Give Mario a Mushroom
+- Viewer Trigger: !mushroom
+- In-Game Result: Mario becomes Super Mario (big size)
+- Conditions & Cooldowns: Only when Mario is small. Cooldown: 45 seconds
+
+Idea 3. Spawn an Enemy
+- Viewer Trigger: !goomba
+- In-Game Result: A Goomba appears near Mario
+- Conditions & Cooldowns: Only during gameplay (not on title screen or when paused). Cooldown: 40 seconds
+
+Idea 4. Extra Life
+- Viewer Trigger: !1up
+- In-Game Result: Player gets an extra life
+- Conditions & Cooldowns: Anytime during the game. Cooldown: 90 seconds

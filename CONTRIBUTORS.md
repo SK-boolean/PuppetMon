@@ -58,3 +58,7 @@
 | [@SsooumyaGodghate](https://github.com/SsooumyaGodghate) | Giratina|
 | [@partyybhaa](https://github.com/partyybhaa) | Snorlax |
 | [@bhingardevesamruddhi-svg](https://github.com/bhingardevesamruddhi-svg) | Pikachu |
+| [@Shivangi1224](https://github.com/Shivangi1224) | Jiggly Puff |
+| [@raghul-2403](https://github.com/raghul-2403) | Lucario |
+| [@s4meer-dev](https://github.com/s4meer-dev) | Gengar |
+| [@Chithra582](https://github.com/Chithra582) | Pikachu |

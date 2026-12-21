@@ -1,0 +1,64 @@
+ALLEYWAY — INTERACTIVE STREAM EFFECTS
+
+Emulator: SameBoy
+Game: Alleyway
+Contributor: bhingardevesamruddhi-svg
+
+1. GHOST PADDLE
+
+Viewer Trigger:
+!ghost
+
+In-Game Result:
+The paddle becomes invisible for three seconds.
+Its movement remains functional, forcing the player
+to rely on spatial awareness and prediction.
+
+Conditions:
+- Only during active gameplay.
+- Cannot activate immediately after losing a life.
+- Disabled during level transitions.
+
+Duration: 3 seconds
+Cooldown: 45 seconds
+
+
+2. SECOND CHANCE
+
+Viewer Trigger:
+!rescue
+
+In-Game Result:
+A temporary protective barrier appears below
+the paddle. It saves the ball from falling once,
+giving the streamer another opportunity.
+
+Conditions:
+- Only one barrier can exist at a time.
+- Expires after one successful rescue or ten seconds.
+- Cannot activate during menus or game over.
+
+Duration: 10 seconds maximum
+Cooldown: 90 seconds
+
+
+3. GRAVITY ROULETTE
+
+Viewer Trigger:
+!roulette
+
+In-Game Result:
+The ball randomly becomes 25% faster or 25% slower.
+Viewers cannot predict whether their action will
+help or challenge the streamer.
+
+Conditions:
+- Only during active gameplay.
+- Cannot stack with another speed effect.
+- Original speed is restored when the effect ends.
+- Cancelled immediately upon losing a life.
+
+Duration: 8 seconds
+Cooldown: 60 seconds
+
+#Screenshots
