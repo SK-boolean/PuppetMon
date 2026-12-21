@@ -57,3 +57,4 @@
 | [@PVithesh](https://github.com/PVithesh) | Charizard |
 | [@SsooumyaGodghate](https://github.com/SsooumyaGodghate) | Giratina|
 | [@partyybhaa](https://github.com/partyybhaa) | Snorlax |
+| [@bhingardevesamruddhi-svg](https://github.com/bhingardevesamruddhi-svg) | Pikachu |
