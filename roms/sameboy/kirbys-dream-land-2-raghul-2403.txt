@@ -1,0 +1,24 @@
+Game: Kirby's Dream Land 2
+Emulator: SameBoy
+Contributor: Raghul Jaganathan (@raghul-2403)
+
+Rainbow Gust
+Viewer trigger: Redeem !gust in chat.
+Result: Push Kirby gently right for two seconds, like a short tailwind.
+Conditions and cooldown: Only on open platforming sections while Kirby is airborne.
+Disable near screen transitions and boss fights. Global cooldown 90 seconds.
+
+Snack Swap
+Viewer trigger: Redeem !snack.
+Result: Replace the next ordinary dropped food pickup with a different food sprite
+of the same healing value. The viewer gets a surprise without changing the score.
+Conditions and cooldown: Only when a food drop is about to spawn. Cancel the
+redemption if no eligible drop appears within 15 seconds. Cooldown 120 seconds.
+
+Animal Encore
+Viewer trigger: Redeem !encore.
+Result: Show a brief sparkle trail behind Kirby and replay the current animal
+friend's entrance animation as a visual flourish.
+Conditions and cooldown: Only when Kirby already has an animal friend and is
+standing still in a safe area. No effect during boss fights or transitions.
+Cooldown 180 seconds. Do not interrupt player input.
