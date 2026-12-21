@@ -1,0 +1,67 @@
+Game: DuckTales (Game Boy)
+Emulator: SameBoy
+Contributor: @s4meer-dev
+
+Crowd Control Stream Effect Proposals
+======================================
+
+1. Cake Delivery (Quick Heal)
+-----------------------------
+Viewer Trigger:
+Chat command `!cake` or clicking the "Cake Delivery" button in the stream overlay.
+
+In-Game Result:
+Restores 2 HP squares to Scrooge McDuck (capped at his current max health) and plays a pickup chime so the streamer gets a small recovery lifeline during tricky platforming or boss fights.
+
+Conditions & Cooldowns:
+- Only allowed during active stage gameplay or boss rooms when Scrooge is missing at least 1 HP square.
+- Disabled on the title screen, stage select map, pause menu, and during death or stage-clear animations.
+- Global cooldown: 90 seconds | Per-viewer cooldown: 3 minutes.
+
+
+2. Pogo Lockout (No Bounce)
+---------------------------
+Viewer Trigger:
+Chat command `!nopogo` or clicking the "Pogo Lockout" button in the stream overlay.
+
+In-Game Result:
+Disables Scrooge's pogo bounce for 12 seconds, forcing the player to navigate enemies and gaps using only normal jumps, ladders, and cane swings.
+
+Conditions & Cooldowns:
+- Only allowed during active stage exploration.
+- Blocked inside boss rooms, menus, and screen-scroll transitions.
+- Cannot overlap with "Endless Pogo".
+- Global cooldown: 60 seconds (begins after the 12-second lockout ends).
+
+
+3. Endless Pogo (Forced Bounce)
+-------------------------------
+Viewer Trigger:
+Chat command `!pogo` or clicking the "Endless Pogo" button (triggers once 3 viewers vote within 15 seconds).
+
+In-Game Result:
+Automatically holds Scrooge in continuous pogo-bounce state for 10 seconds whenever he jumps, making spike floors easier to cross while turning low ceilings and tight platforms into instant chaos.
+
+Conditions & Cooldowns:
+- Only allowed during active stage gameplay.
+- Disabled on menus, stage select, screen transitions, and while Scrooge is climbing ropes or chains.
+- Cannot overlap with "Pogo Lockout".
+- Global cooldown: 45 seconds (begins after the 10-second duration ends).
+
+
+4. Beagle Boys Vault Tax (Treasure Drain)
+-----------------------------------------
+Viewer Trigger:
+Chat command `!tax` or clicking the "Vault Tax" button in the stream overlay.
+
+In-Game Result:
+Deducts $50,000 from Scrooge's current treasure score counter (floored at $0 so it never goes negative), adding pressure for players aiming for the high-treasure good ending.
+
+Conditions & Cooldowns:
+- Only allowed during active stages when current cash is at least $50,000.
+- Disabled on menus, stage-clear bonus tally screens, and ending cutscenes.
+- Global cooldown: 75 seconds | Per-viewer cooldown: 2 minutes.
+
+
+Notes:
+- Text-only gameplay proposal. No ROM binaries, save files, or extracted game assets are included.
