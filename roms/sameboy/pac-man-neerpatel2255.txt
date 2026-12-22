@@ -1,0 +1,91 @@
+Game: Pac-Man
+Platform: Game Boy
+Emulator: SameBoy
+Contributor: neerpatel2255
+
+CROWD CONTROL EFFECT PROPOSALS
+
+1. Ghost Traffic Jam
+
+Viewer Trigger:
+!trafficjam
+
+In-Game Result:
+One randomly selected dangerous ghost slows down
+by 50% for 6 seconds, giving the player more
+time to escape.
+
+Conditions:
+- Active maze gameplay only.
+- Frightened or returning ghosts are excluded.
+- Restore normal speed when the effect ends.
+
+Cooldown: 45 seconds.
+
+
+2. Ghost Rush
+
+Viewer Trigger:
+!ghostrush
+
+In-Game Result:
+Dangerous ghosts move 20% faster for 5 seconds,
+creating a temporary challenge for the player.
+
+Conditions:
+- Active maze gameplay only.
+- Cannot activate during an existing speed effect.
+- Cannot activate during the player's death animation.
+- Restore original movement speeds afterward.
+
+Cooldown: 60 seconds.
+
+
+3. Double Pellet Bonus
+
+Viewer Trigger:
+!doublepellets
+
+In-Game Result:
+Ordinary pellets collected during the next 10 seconds
+award twice their normal points.
+
+Conditions:
+- Does not affect power pellets or bonus fruits.
+- Each pellet can grant its bonus only once.
+- Does not change the number of pellets remaining.
+
+Cooldown: 40 seconds.
+
+
+4. Tunnel Jackpot
+
+Viewer Trigger:
+!tunneljackpot
+
+In-Game Result:
+The player receives 200 bonus points if they
+successfully cross a warp tunnel within 20 seconds
+of activation.
+
+Conditions:
+- Active maze gameplay only.
+- The reward can be collected only once per activation.
+- The effect expires if the player does not cross
+  a tunnel within the time limit.
+
+Cooldown: 60 seconds.
+
+
+GENERAL EFFECT RULES
+
+- The streamer can enable or disable viewer effects.
+- Effects must not activate on menus or loading screens.
+- Conflicting effects cannot run simultaneously.
+- Temporary changes must be reset on game over,
+  level transitions and emulator reset.
+- Rejected requests should not consume the cooldown.
+
+These are conceptual proposals for future implementation.
+No ROM files, game assets or emulator modifications
+are included.
