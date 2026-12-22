@@ -63,3 +63,4 @@
 | [@s4meer-dev](https://github.com/s4meer-dev) | Gengar |
 | [@Chithra582](https://github.com/Chithra582) | Pikachu |
 | [@SriRamKunamsetty](https://github.com/SriRamKunamsetty) | Dragonite |
+| [@KeerthanadeviBaskaran](https://github.com/KeerthanadeviBaskaran) | Pikachu |
