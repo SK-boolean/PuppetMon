@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
+import type { EffectPack } from "@pocket-party/effects";
 import type { SameBoyModule } from "../../../packages/sameboy-wasm";
+import { NO_COMPATIBLE_PACK_MESSAGE } from "./effectPacks";
 import {
   captureSaveStateFromCore,
   getPinnedCoreVersion,
@@ -45,6 +47,7 @@ export function GameScreen({
   core,
   handle,
   romSha256,
+  effectPack = null,
   initialBatteryStatus = "",
   initialStorageError = "",
   initialHasSaveState = false,
@@ -52,6 +55,7 @@ export function GameScreen({
   core: SameBoyModule;
   handle: number;
   romSha256: string;
+  effectPack?: EffectPack | null;
   initialBatteryStatus?: string;
   initialStorageError?: string;
   initialHasSaveState?: boolean;
@@ -462,6 +466,53 @@ export function GameScreen({
             </button>
           </div>
         </div>
+      </section>
+
+      <section
+        className="effect-panel"
+        aria-label="Effect pack"
+        data-testid="effect-pack-panel"
+      >
+        <div className="save-row">
+          <div className="save-meta">
+            <span className="save-label">Effect Pack:</span>{" "}
+            <span
+              className={effectPack ? "save-value" : "effect-unmatched"}
+              data-testid="effect-pack-status"
+            >
+              {effectPack
+                ? `${effectPack.name} (v${effectPack.packVersion})`
+                : NO_COMPATIBLE_PACK_MESSAGE}
+            </span>
+          </div>
+          {effectPack && (
+            <span className="badge-pill">
+              {effectPack.effects.length}{" "}
+              {effectPack.effects.length === 1 ? "effect" : "effects"}
+            </span>
+          )}
+        </div>
+
+        <div className="rom-hash-row">
+          <span className="save-label">Local ROM SHA-256:</span>{" "}
+          <code className="rom-hash" data-testid="rom-sha256">
+            {romSha256}
+          </code>
+        </div>
+
+        {effectPack && (
+          <ul className="effect-list" data-testid="effect-list">
+            {effectPack.effects.map((effect) => (
+              <li key={effect.id} className="effect-item">
+                <span className="effect-title">{effect.label}</span>
+                <span className="effect-meta">
+                  {effect.operation.type} · cooldown {effect.cooldown}s
+                  {effect.duration > 0 ? ` · ${effect.duration}s duration` : ""}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       {controlError && <p role="alert">{controlError}</p>}

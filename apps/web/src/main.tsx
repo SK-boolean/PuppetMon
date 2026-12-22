@@ -4,7 +4,9 @@ import type {
   SameBoyFactory,
   SameBoyModule,
 } from "../../../packages/sameboy-wasm";
+import type { EffectPack } from "@pocket-party/effects";
 import { GameScreen } from "./GameScreen";
+import { matchBundledEffectPack } from "./effectPacks";
 import {
   computeRomSha256,
   loadBatterySave,
@@ -39,6 +41,7 @@ function load(core: SameBoyModule, bytes: Uint8Array): number {
 interface LoadedRomSession {
   name: string;
   sha256: string;
+  effectPack: EffectPack | null;
   initialBatteryStatus: string;
   initialStorageError: string;
   initialHasSaveState: boolean;
@@ -52,6 +55,7 @@ function RomPicker() {
   const handle = useRef(0);
   const loadedSha = useRef("");
   const active = useRef(false);
+  const loadSeq = useRef(0);
 
   useEffect(() => {
     active.current = true;
@@ -77,6 +81,7 @@ function RomPicker() {
   }, []);
 
   async function unload() {
+    loadSeq.current += 1;
     if (handle.current && core && loadedSha.current) {
       if (
         core._sb_save_battery_size(handle.current) > 0 &&
@@ -98,6 +103,7 @@ function RomPicker() {
 
   async function select(file: File) {
     if (!core || busy) return;
+    const loadId = ++loadSeq.current;
     setError("");
     setBusy(true);
     try {
@@ -108,8 +114,9 @@ function RomPicker() {
         throw new Error("The ROM exceeds 8 MiB.");
       const bytes = new Uint8Array(await file.arrayBuffer());
       const sha256 = await computeRomSha256(bytes);
-      if (!active.current) return;
+      if (!active.current || loadSeq.current !== loadId) return;
 
+      const effectPack = matchBundledEffectPack(sha256);
       const nextHandle = load(core, bytes);
       let initialBatteryStatus = "";
       let initialStorageError = "";
@@ -133,7 +140,7 @@ function RomPicker() {
             : "Browser storage is unavailable.";
       }
 
-      if (!active.current) {
+      if (!active.current || loadSeq.current !== loadId) {
         core._sb_destroy(nextHandle);
         return;
       }
@@ -143,16 +150,21 @@ function RomPicker() {
       setLoaded({
         name: file.name,
         sha256,
+        effectPack,
         initialBatteryStatus,
         initialStorageError,
         initialHasSaveState,
       });
     } catch (reason) {
-      setError(
-        reason instanceof Error ? reason.message : "Could not read the ROM.",
-      );
+      if (loadSeq.current === loadId) {
+        setError(
+          reason instanceof Error ? reason.message : "Could not read the ROM.",
+        );
+      }
     } finally {
-      setBusy(false);
+      if (loadSeq.current === loadId) {
+        setBusy(false);
+      }
     }
   }
 
@@ -170,6 +182,7 @@ function RomPicker() {
           core={core}
           handle={handle.current}
           romSha256={loaded.sha256}
+          effectPack={loaded.effectPack}
           initialBatteryStatus={loaded.initialBatteryStatus}
           initialStorageError={loaded.initialStorageError}
           initialHasSaveState={loaded.initialHasSaveState}
