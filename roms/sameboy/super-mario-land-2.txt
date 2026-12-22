@@ -1,0 +1,70 @@
+Crowd Control ideas for Super Mario Land 2: 6 Golden Coins (Game Boy, SameBoy)
+
+Five text-only stream-effect proposals designed to be chaotic, funny, and fair
+without softlocking a run. No ROM binaries, save files, or extracted game assets.
+
+
+1) Low-Gravity Moon Boots
+   Viewer Trigger: Chat types !moon (or clicks "Moon Gravity")
+   In-Game Result: Reduces Mario's downward gravity for 12 seconds so every jump
+     floats noticeably higher and farther across platforms, mimicking a mini
+     Space Zone everywhere in the game.
+   Conditions & Cooldowns:
+     - Allowed: Only during active stage gameplay (not on the title screen,
+       overworld map, pause menu, bonus games, or stage-clear screens).
+     - Blocked: Inside Space Zone stages where low gravity is already active,
+       or during boss defeat/ending cutscenes.
+     - Cooldown: 45 seconds global cooldown; does not stack while active.
+
+
+2) Bunny Ears Gift (or Instant Downgrade)
+   Viewer Trigger: Chat types !bunny (or clicks "Bunny Ears")
+   In-Game Result: Grants Mario the Bunny Mario power-up immediately, letting
+     him glide with his ears and jump higher for better recovery on hard jumps.
+     If Mario is already Bunny Mario, it awards +25 coins instead.
+   Conditions & Cooldowns:
+     - Allowed: Only during active stage gameplay while Mario is alive and
+       controllable.
+     - Blocked: During death animations, boss transitions, bonus stages,
+       title screen, or overworld map.
+     - Cooldown: 60 seconds global cooldown.
+
+
+3) Slippery Shoes
+   Viewer Trigger: Chat types !ice (or clicks "Ice Physics")
+   In-Game Result: Lowers ground friction for 10 seconds so Mario slides
+     further after stopping or turning around, turning tight jumps and enemy
+     dodges into hilarious momentum puzzles.
+   Conditions & Cooldowns:
+     - Allowed: Only during active stage gameplay while Mario is on foot
+       (not swimming underwater or climbing ladders/pipes).
+     - Blocked: On the overworld map, menus, title screen, or during cutscene
+       locks.
+     - Cooldown: 50 seconds global cooldown; cannot overlap with itself.
+
+
+4) Mirror Controls
+   Viewer Trigger: Chat types !flip (or clicks "Mirror Controls")
+   In-Game Result: Swaps Left and Right D-pad inputs for 8 seconds while
+     leaving Jump (A), Spin/Run (B), and Pause intact. A quick visual/audio
+     warning cue should alert the streamer before flipping.
+   Conditions & Cooldowns:
+     - Allowed: Only during active stage gameplay when the host has enabled
+       control-interference effects.
+     - Blocked: Overworld map, menus, title screen, save/file select, and
+       boss-fight final hits / cutscenes.
+     - Cooldown: 75 seconds global cooldown; strictly non-stacking so two
+       flips cannot accidentally cancel out or extend indefinitely.
+
+
+5) Sudden Hurry-Up!
+   Viewer Trigger: Chat types !hurry (or clicks "Hurry Up")
+   In-Game Result: Drops the remaining stage timer down to 60 seconds (never
+     lower than 60, and never raises it if already below 60), triggering the
+     urgent stage pace without causing an instant unfair timeout death.
+   Conditions & Cooldowns:
+     - Allowed: Only during timed stage gameplay when the current stage timer
+       is above 90 seconds.
+     - Blocked: In untimed zones, boss arenas where timers are paused/frozen,
+       overworld map, menus, bonus games, or stage-clear fanfare.
+     - Cooldown: 90 seconds global cooldown; max once per stage attempt.
