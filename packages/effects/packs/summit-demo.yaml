@@ -1,0 +1,53 @@
+formatVersion: 1
+packVersion: "1.0.0"
+name: "Summit Test Cartridge Pack"
+description: "Sample effect pack for the synthetic Summit.gb test cartridge (no copyrighted ROM required)."
+hardware: dmg
+romSha256: "bb0e9b47b56714265b2c3c117316efba62182b05cf933cb59dddd7fc3626b740"
+effects:
+  - id: invert-dpad
+    label: "Invert D-Pad"
+    description: "Swaps Left/Right and Up/Down inputs for 15 seconds."
+    cooldown: 30
+    duration: 15
+    guard:
+      type: always
+    operation:
+      type: inputRemap
+      mappings:
+        left: right
+        right: left
+        up: down
+        down: up
+
+  - id: boost-wram-counter
+    label: "Boost WRAM Counter"
+    description: "Adds 10 to a WRAM Bank 0 scratch byte with clamping."
+    cooldown: 15
+    duration: 0
+    guard:
+      type: memRange
+      address: 0xC000
+      min: 0
+      max: 245
+    operation:
+      type: add8
+      address: 0xC000
+      delta: 10
+      clamp:
+        min: 0
+        max: 255
+
+  - id: freeze-hram-flag
+    label: "Freeze HRAM Flag"
+    description: "Holds an HRAM status byte at 1 for 10 seconds when not already set."
+    cooldown: 20
+    duration: 10
+    guard:
+      type: memNotEquals
+      address: 0xFF80
+      value: 1
+    operation:
+      type: freeze8
+      address: 0xFF80
+      value: 1
