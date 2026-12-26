@@ -7,7 +7,7 @@
 
 ### 1.1 Address-space overview
 
-The CPU sees a 16-bit address space, from `0x0000` to `0xFFFF`. Depending on the address, an access goes to cartridge data, a bank of RAM, an I/O register, or an area whose access is temporarily blocked.
+The CPU sees a 16-bit address space, from `0x0000` to `0xFFFF`. An access goes to cartridge data, a bank of RAM, an I/O register, or an area whose access is temporarily blocked.
 
 | Address range | Size | Hardware region | Access / mapping notes |
 |---|---:|---|---|
